@@ -153,6 +153,7 @@ html { overscroll-behavior: none; }
 #msg { position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); max-width: min(420px, calc(100vw - 32px)); padding: 10px 14px; border-radius: var(--r); background: var(--ink); color: #fff; pointer-events: none; }
 
 .kept { position: relative; min-height: 44px; }
+.kept:has(.strip:empty) { border-radius: var(--r); background: #d2dfee; } /* an empty shelf, so the row is always there */
 .strip { min-height: 52px; display: flex; align-items: center; gap: var(--gap); overflow-x: auto; scrollbar-width: none; margin: -4px; padding: 4px; }
 .strip::-webkit-scrollbar { display: none; }
 .strip button { flex: none; max-width: 340px; height: var(--target); background: var(--muslin); }
@@ -644,9 +645,8 @@ function editor(k, i) {
 }
 function drawKept() {
   const strip = $("kept");
-  if (!kept.length) { editing = false; strip.replaceChildren(); strip.parentNode.hidden = true; settle(); return; }
+  if (!kept.length) { editing = false; strip.replaceChildren(); settle(); return; }
   const chip = (label, onTap, cls) => { const b = button("", onTap, cls); b.append(make("span", { textContent: label })); return b; };
-  strip.parentNode.hidden = false;
   strip.replaceChildren(
     button(editing ? "Done" : "Edit", () => { editing = !editing; drawKept(); }, "edit"),
     ...kept.map((k, i) => editing ? editor(k, i)
